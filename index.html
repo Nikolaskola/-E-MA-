@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberLab | Nagradna igra</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #101828;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 6%;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+.badge {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 80px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 60px 6%;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 75px);
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+p {
+    color: #667085;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.phone {
+    font-size: 150px;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.card {
+    background: white;
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 70px #0000000c;
+    border: 1px solid #e5e7eb;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.timer {
+    background: #fff1f2;
+    color: #dc2626;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 25px 0;
+    font-size: 35px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    background: #f9fafb;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.small {
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 0 6% 60px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+}
+
+.feature h3 {
+    margin: 12px 0;
+}
+
+.feature-icon {
+    font-size: 30px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #667085;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+}
+
+#result {
+    display: none;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 25px;
+}
+
+.warning {
+    background: #fff1f2;
+    padding: 35px;
+    border: 1px solid #fecaca;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.warning h1 {
+    font-size: 38px;
+    color: #dc2626;
+    margin-bottom: 20px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.result-grid ul {
+    padding-left: 20px;
+}
+
+.result-grid li {
+    padding: 8px 0;
+    color: #667085;
+    line-height: 1.6;
+}
+
+.restart {
+    max-width: 300px;
+    margin: 30px auto;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+
+    .features,
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    .phone {
+        font-size: 100px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Cyber<span>Lab.</span></div>
+    <div class="badge">Edukativna simulacija</div>
+</header>
+
+<main id="game">
+
+    <section class="hero">
+
+        <div>
+            <span class="badge">
+                DEMONSTRACIJSKA NAGRADNA IGRA
+            </span>
+
+            <h1>
+                Osvoji novi <span>iPhone.</span>
+            </h1>
+
+            <p>
+                Isprobaj demonstracijsku nagradnu igru
+                i istraži kako funkcioniraju internetske
+                prevare i socijalni inženjering.
+            </p>
+
+            <div class="phone">📱</div>
+        </div>
+
+        <div class="card">
+
+            <h2>Prijavi se za sudjelovanje</h2>
+
+            <p>Potvrdi prijavu pomoću testnog računa.</p>
+
+            <div class="timer" id="timer">05:00</div>
+
+            <form id="demoForm">
+
+                <label>Testna e-mail adresa</label>
+
+                <input
+                    type="text"
+                    value="student@example.com"
+                    readonly
+                >
+
+                <label>Testna lozinka</label>
+
+                <input
+                    type="password"
+                    value="DemoPassword123"
+                    readonly
+                >
+
+                <button type="submit">
+                    Potvrdi sudjelovanje →
+                </button>
+
+            </form>
+
+            <p class="small">
+                Edukativni projekt. Nagrada nije stvarna.
+                Koriste se isključivo testni podaci.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🎁</div>
+            <h3>Atraktivna nagrada</h3>
+            <p>Simulacija privlačenja pozornosti korisnika.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⏱️</div>
+            <h3>Ograničeno vrijeme</h3>
+            <p>Demonstracija stvaranja osjećaja hitnosti.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Testna prijava</h3>
+            <p>Sigurna simulacija bez stvarnih lozinki.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<section id="result">
+
+    <div class="warning">
+
+        <h1>⚠ Phishing simulacija!</h1>
+
+        <p>
+            Upravo si sudjelovao u demonstraciji
+            internetske prevare. Na pravoj phishing
+            stranici napadač bi mogao pokušati
+            zloupotrijebiti tvoje korisničke podatke.
+        </p>
+
+        <br>
+
+        <strong>
+            Nijedan stvarni osobni podatak nije prikupljen.
+        </strong>
+
+    </div>
+
+    <div class="result-grid">
+
+        <div class="card">
+            <h2>Tehnike prevare</h2>
+
+            <ul>
+                <li>Obećavanje vrijedne nagrade.</li>
+                <li>Stvaranje osjećaja hitnosti.</li>
+                <li>Profesionalan izgled stranice.</li>
+                <li>Zahtjev za podacima za prijavu.</li>
+                <li>Manipuliranje povjerenjem.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Kako se zaštititi?</h2>
+
+            <ul>
+                <li>Provjeri adresu web-stranice.</li>
+                <li>Provjeri organizatora nagradne igre.</li>
+                <li>Ne dijeli svoje lozinke.</li>
+                <li>Koristi dvofaktorsku autentifikaciju.</li>
+                <li>Izbjegavaj sumnjive poveznice.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="restart">
+        <button onclick="location.reload()">
+            Ponovi simulaciju
+        </button>
+    </div>
+
+</section>
+
+<footer>
+    CyberLab © 2026 — Projekt iz kibernetičke sigurnosti
+</footer>
+
+<script>
+
+let seconds = 300;
+
+const timer = document.getElementById("timer");
+
+const countdown = setInterval(function() {
+
+    seconds = Math.max(0, seconds - 1);
+
+    const minutes = Math.floor(seconds / 60);
+    const remaining = seconds % 60;
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(remaining).padStart(2, "0");
+
+    if (seconds === 0) {
+        clearInterval(countdown);
+    }
+
+}, 1000);
+
+document.getElementById("demoForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    clearInterval(countdown);
+
+    document.getElementById("game").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
