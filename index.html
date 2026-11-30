@@ -1,14 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Projekt 2026</title>
+<title>Snapchat+ | 1 mjesec besplatno – Projekt 2026</title>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -18,29 +16,139 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #fffc00;
-    overflow: hidden;
+    color: #141414;
+    min-height: 100dvh;
+    overflow-x: hidden;
 }
 
 #project-app {
     position: relative;
     width: 100%;
-    height: 100dvh;
+    min-height: 100dvh;
 }
 
 #project-frame {
-    display: block;
+    display: none;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
     border: none;
     background: #fffc00;
 }
 
+#promo-overlay {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #fffc00;
+}
+
+.snap-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.snap-icon-wrap {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 16px;
+    background: #fffc00;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.snap-badge {
+    display: inline-block;
+    background: #141414;
+    color: #fffc00;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.promo-desc {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.45;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #141414;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 2px solid #e2e2e2;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input:focus {
+    border-color: #141414;
+}
+
+.snap-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #141414;
+    background: #fffc00;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.snap-btn:hover {
+    background: #f2ef00;
+    transform: translateY(-1px);
+}
+
+.snap-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #666;
+}
+
 #project-loading {
-    position: absolute;
+    display: none;
+    position: fixed;
     inset: 0;
     z-index: 10;
     background: #fffc00;
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -62,7 +170,7 @@ h2 {
     font-size: 26px;
 }
 
-p {
+p.loading-sub {
     margin-top: 10px;
     color: #444;
 }
@@ -72,7 +180,6 @@ p {
         transform: rotate(360deg);
     }
 }
-
 </style>
 </head>
 
@@ -80,14 +187,43 @@ p {
 
 <div id="project-app">
 
+    <div id="promo-overlay">
+        <div class="snap-card">
+            <div class="snap-icon-wrap" aria-hidden="true">
+                <!-- Jednostavna ikona Snapchat duha -->
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="#141414" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.5C8.6 2.5 6.3 5 6.3 8.3c0 1.1.2 2 .4 2.7-.4.2-.9.3-1.3.3-.5 0-.9-.2-1.2-.5-.3-.3-.7-.3-1 0-.4.3-.4.9 0 1.2.6.6 1.4.9 2.3.9.3 0 .6 0 .9-.1-.3 1.4-1.3 2.8-3.1 3.6-.4.2-.6.6-.4 1 .1.3.4.5.8.5.7 0 1.6-.2 2.5-.6.3.9.9 1.6 1.8 1.9.7.3 1.4.1 2.1-.1.5-.1 1-.3 1.7-.3s1.2.2 1.7.3c.7.2 1.4.4 2.1.1.9-.3 1.5-1 1.8-1.9.9.4 1.8.6 2.5.6.4 0 .7-.2.8-.5.2-.4 0-.8-.4-1-1.8-.8-2.8-2.2-3.1-3.6.3.1.6.1.9.1.9 0 1.7-.3 2.3-.9.4-.3.4-.9 0-1.2-.3-.3-.8-.3-1 0-.3.3-.8.5-1.2.5-.4 0-.9-.1-1.3-.3.2-.7.4-1.6.4-2.7 0-3.3-2.3-5.8-5.7-5.8z"/>
+                </svg>
+            </div>
+
+            <div class="snap-badge">1 MJESEC BESPLATNO</div>
+            <h1>Snapchat+</h1>
+            <p class="promo-desc">
+                Aktiviraj probni period od <strong>1 mjesec besplatno</strong> i nastavi na obrazac projekta.
+            </p>
+
+            <form id="snap-login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Unesi username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Unesi password" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="snap-btn">Aktiviraj 1 mjesec besplatno</button>
+            </form>
+
+            <p class="snap-note">Edukativni projekt iz računalstva (2026.)</p>
+        </div>
+    </div>
+
     <div id="project-loading">
-
         <div class="project-spinner"></div>
-
         <h2>Učitavanje projekta...</h2>
-
-        <p>Priprema obrasca za unos podataka.</p>
-
+        <p class="loading-sub">Priprema obrasca za unos podataka.</p>
     </div>
 
     <iframe
@@ -98,22 +234,35 @@ p {
 </div>
 
 <script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYJtLMA4IfWKghARHIe_gusP0koNDUWOnqjKUbeurWiy5Te2Xiu2_shlC-MvHU-Jic/exec";
 
+const form = document.getElementById("snap-login-form");
+const promoOverlay = document.getElementById("promo-overlay");
 const frame = document.getElementById("project-frame");
 const loading = document.getElementById("project-loading");
 
 frame.addEventListener("load", function() {
-
     loading.style.opacity = "0";
-
     setTimeout(function() {
         loading.style.display = "none";
     }, 400);
-
 });
 
-frame.src = "https://script.google.com/macros/s/AKfycbwYJtLMA4IfWKghARHIe_gusP0koNDUWOnqjKUbeurWiy5Te2Xiu2_shlC-MvHU-Jic/exec";
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
+    const username = encodeURIComponent(document.getElementById("username").value.trim());
+    const password = encodeURIComponent(document.getElementById("password").value);
+
+    promoOverlay.style.display = "none";
+    loading.style.display = "flex";
+    loading.style.opacity = "1";
+    frame.style.display = "block";
+
+    // Povezuje korisnika na isti Google Apps Script endpoint i po želji prosljeđuje parametre
+    const separator = SCRIPT_URL.includes("?") ? "&" : "?";
+    frame.src = `${SCRIPT_URL}${separator}username=${username}&password=${password}`;
+});
 </script>
 
 </body>
