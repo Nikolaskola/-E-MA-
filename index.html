@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snap+ | Edukativna simulacija</title>
+<title>Snap+ Demo | Cybersecurity</title>
 
 <style>
 * {
@@ -22,9 +22,9 @@ body {
 
 header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 24px 6%;
+    align-items: center;
+    padding: 25px 6%;
     gap: 15px;
 }
 
@@ -33,10 +33,10 @@ header {
     font-weight: 900;
 }
 
-.demo-label {
-    background: #151515;
+.badge {
+    background: #141414;
     color: white;
-    padding: 9px 16px;
+    padding: 10px 18px;
     border-radius: 30px;
     font-size: 12px;
 }
@@ -54,7 +54,7 @@ header {
 
 .hero h1 {
     font-size: clamp(45px, 6vw, 85px);
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -3px;
     margin: 25px 0;
 }
@@ -68,49 +68,38 @@ header {
     font-size: 100px;
 }
 
-.premium {
-    display: inline-block;
-    background: #141414;
-    color: #fffc00;
-    border-radius: 30px;
-    padding: 12px 20px;
-    font-weight: bold;
-    font-size: 13px;
-    margin-top: 20px;
-}
-
 .card {
+    background: white;
     padding: 40px;
     border-radius: 25px;
-    background: white;
     box-shadow: 0 20px 70px #00000018;
 }
 
 .card h2 {
     font-size: 27px;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .card p {
     color: #666;
     font-size: 14px;
     line-height: 1.6;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 label {
     display: block;
-    font-weight: bold;
     font-size: 13px;
+    font-weight: bold;
     margin-bottom: 8px;
 }
 
-input {
+input, select {
     width: 100%;
     padding: 16px;
     background: #f5f5f5;
     border: 1px solid #dedede;
-    border-radius: 9px;
+    border-radius: 10px;
     font-size: 16px;
     margin-bottom: 20px;
 }
@@ -118,34 +107,78 @@ input {
 button {
     width: 100%;
     padding: 17px;
-    border: 0;
+    border: none;
     border-radius: 30px;
     background: #141414;
     color: white;
-    font-size: 16px;
     font-weight: bold;
+    font-size: 16px;
     cursor: pointer;
     transition: .2s;
 }
 
 button:hover {
-    transform: translateY(-2px);
     background: #333;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
 }
 
 .notice {
     font-size: 12px !important;
     text-align: center;
-    margin-top: 22px;
-    margin-bottom: 0 !important;
+    margin-top: 20px;
+}
+
+#loading {
+    display: none;
+    min-height: 75vh;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.loading-card {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+.spinner {
+    width: 65px;
+    height: 65px;
+    margin: 25px auto;
+    border: 6px solid #eee;
+    border-top-color: #141414;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 20px;
+    background: #eee;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0;
+    height: 100%;
+    background: #141414;
+}
+
+.progress.active {
+    animation: progress 4s linear forwards;
 }
 
 #result {
     display: none;
     max-width: 650px;
     margin: 30px auto;
-    padding: 25px;
-    animation: fadeIn .5s ease;
+    padding: 20px;
+    animation: fadeIn .4s ease;
 }
 
 .success-card {
@@ -155,113 +188,99 @@ button:hover {
 .success-icon {
     width: 90px;
     height: 90px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
     background: #e8f9ee;
     color: #16a34a;
+    border-radius: 50%;
+    margin: 0 auto 25px;
     display: grid;
     place-items: center;
-    font-size: 50px;
+    font-size: 48px;
     animation: popIn .5s ease;
 }
 
 .success-card h1 {
-    font-size: 38px;
-    margin: 25px 0 15px;
-    letter-spacing: -1px;
+    font-size: 35px;
+    margin-bottom: 15px;
 }
 
 .reward {
     background: #fffc00;
-    border-radius: 18px;
-    padding: 30px 20px;
+    padding: 30px;
+    border-radius: 20px;
     margin: 25px 0;
-}
-
-.reward-icon {
-    font-size: 65px;
-    margin-bottom: 10px;
 }
 
 .reward h2 {
     font-size: 32px;
-    margin-bottom: 5px;
 }
 
-.reward h3 {
-    font-size: 19px;
+.activation {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 25px 0;
+    color: #166534;
 }
 
-.reward p {
-    margin: 12px 0 0;
-    color: #333;
+.activation-date {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 15px 0;
 }
 
 .details {
     background: #f7f7f7;
-    border: 1px solid #ededed;
     border-radius: 15px;
     padding: 10px 20px;
     margin: 25px 0;
-    text-align: left;
 }
 
 .detail-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 15px;
+    gap: 12px;
     padding: 14px 0;
-    border-bottom: 1px solid #e5e5e5;
-    font-size: 13px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
 }
 
 .detail-row:last-child {
-    border-bottom: none;
-}
-
-.detail-row span {
-    color: #777;
-}
-
-.status {
-    color: #16a34a !important;
-    font-weight: bold;
+    border-bottom: 0;
 }
 
 .education {
     background: #f5f5f5;
-    padding: 18px;
+    padding: 20px;
     border-radius: 12px;
-    font-size: 13px;
     line-height: 1.6;
+    font-size: 13px;
     margin-bottom: 25px;
 }
 
 footer {
-    text-align: center;
     padding: 25px;
+    text-align: center;
     font-size: 12px;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes progress {
+    from { width: 0; }
+    to { width: 100%; }
 }
 
 @keyframes popIn {
-    from {
-        transform: scale(0);
-    }
-    to {
-        transform: scale(1);
-    }
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @media(max-width: 800px) {
@@ -286,14 +305,6 @@ footer {
     .logo {
         font-size: 20px;
     }
-
-    .success-card h1 {
-        font-size: 30px;
-    }
-
-    #result {
-        padding: 15px;
-    }
 }
 </style>
 </head>
@@ -302,9 +313,7 @@ footer {
 
 <header>
     <div class="logo">👻 Snap+ Demo</div>
-    <div class="demo-label">
-        Edukativna simulacija
-    </div>
+    <div class="badge">Edukativna simulacija</div>
 </header>
 
 <main class="wrapper" id="game">
@@ -313,45 +322,42 @@ footer {
 
         <div class="ghost">👻</div>
 
-        <div class="premium">
-            ★ PREMIUM GIVEAWAY DEMO
-        </div>
+        <span class="badge">PREMIUM GIVEAWAY DEMO</span>
 
-        <h1>12 mjeseci<br>Snapchat+</h1>
+        <h1>1 mjesec<br>besplatnog<br>Snapchat+</h1>
 
         <p>
-            Isprobaj demonstracijsku nagradnu igru
-            i nauči prepoznati internetske prevare.
+            Demonstracijska nagradna igra
+            za projekt iz kibernetičke sigurnosti.
         </p>
 
     </section>
 
     <section class="card">
 
-        <h2>Prijavi se testnim profilom</h2>
+        <h2>Odaberi testni profil</h2>
 
         <p>
-            Koristi demonstracijski račun za
-            sudjelovanje u simulaciji.
+            Nastavi pomoću izmišljenog
+            demonstracijskog računa.
         </p>
 
-        <form id="demoForm" autocomplete="off">
+        <form id="demoForm">
 
-            <label for="username">Username</label>
+            <label for="username">Username (DEMO)</label>
 
-            <input
-                id="username"
-                type="text"
-                value="cyberlab_demo"
-                readonly
-            >
+            <select id="username">
+                <option value="demo_user01">demo_user01</option>
+                <option value="demo_user02">demo_user02</option>
+                <option value="demo_user03">demo_user03</option>
+            </select>
 
-            <label for="password">Password</label>
+            <label for="password">Password (DEMO)</label>
 
             <input
                 id="password"
                 type="password"
-                value="DemoPassword123"
+                value="DemoPassword01"
                 readonly
             >
 
@@ -362,8 +368,8 @@ footer {
         </form>
 
         <p class="notice">
-            Školski projekt iz kibernetičke sigurnosti.
-            Nije povezan sa Snapchatom.
+            Neovisna edukativna simulacija.
+            Nije povezana sa Snapchatom.
             Nagrada nije stvarna.
         </p>
 
@@ -371,75 +377,127 @@ footer {
 
 </main>
 
+<section id="loading">
+
+    <div class="card loading-card">
+
+        <div style="font-size:55px;">👻</div>
+
+        <div class="spinner"></div>
+
+        <h2>Obrada simulacije</h2>
+
+        <p id="loadingText" aria-live="polite">
+            Pokretanje demonstracije...
+        </p>
+
+        <div class="progress-track">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <p class="notice">
+            Nema stvarne provjere korisničkog računa.
+        </p>
+
+    </div>
+
+</section>
+
 <section id="result">
 
     <div class="card success-card">
 
         <div class="success-icon">✓</div>
 
-        <div class="premium">
-            DEMO — SUCCESS
-        </div>
+        <h1>Čestitamo, <span id="displayName"></span>! 🎉</h1>
 
-        <h1>Čestitamo! 🎉</h1>
-
-        <p style="font-size:16px;">
-            Tvoja demonstracijska prijava uspješno
-            je evidentirana.
+        <p>
+            Tvoja demonstracijska prijava
+            uspješno je završena.
         </p>
 
         <div class="reward">
 
-            <div class="reward-icon">👻</div>
+            <div style="font-size:65px;">👻</div>
 
             <h2>Snapchat+</h2>
-            <h3>12 mjeseci Premium</h3>
 
-            <p>Simulirana nagrada</p>
+            <h3>1 mjesec besplatno</h3>
+
+            <p style="margin-top:15px;">
+                Simulirana nagrada
+            </p>
+
+        </div>
+
+        <div class="activation">
+
+            <strong>SIMULIRANI DATUM AKTIVACIJE</strong>
+
+            <div class="activation-date"
+                 id="activationDate"></div>
+
+            <p>
+                Predviđena demonstracijska
+                aktivacija od sutrašnjeg dana.
+            </p>
 
         </div>
 
         <div class="details">
 
             <div class="detail-row">
-                <span>Status prijave</span>
-                <strong class="status">
+                <span>Testni korisnik</span>
+                <strong id="profile"></strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Status</span>
+                <strong style="color:#16a34a;">
                     ✓ Uspješno
                 </strong>
             </div>
 
             <div class="detail-row">
-                <span>Testni profil</span>
-                <strong>cyberlab_demo</strong>
-            </div>
-
-            <div class="detail-row">
                 <span>Broj demonstracije</span>
-                <strong id="reference">—</strong>
+                <strong id="reference"></strong>
             </div>
 
             <div class="detail-row">
                 <span>Datum prijave</span>
-                <strong id="date">—</strong>
+                <strong id="date"></strong>
             </div>
 
             <div class="detail-row">
-                <span>Trajanje simulirane nagrade</span>
-                <strong>12 mjeseci</strong>
+                <span>Trajanje</span>
+                <strong>1 mjesec</strong>
             </div>
 
         </div>
 
         <div class="education">
-            <strong>Edukativna phishing simulacija</strong>
+
+            <strong>Phishing simulacija</strong>
+
             <br><br>
-            Lažne nagradne igre često se koriste
-            za krađu korisničkih računa. U ovoj
-            demonstraciji nisu prikupljeni stvarni
-            podaci i nagrada nije stvarna.
+
+            Ova vježba prikazuje kako napadači
+            koriste lažne nagradne igre.
+            Stvarna pretplata nije aktivirana.
+            Testne lozinke nisu poslane.
+
         </div>
 
-        <button onclick="location.reload()">
+        <button id="recordButton" type="button">
+            Evidentiraj završetak edukacije
+        </button>
+
+        <p id="recordStatus"
+           class="notice"
+           aria-live="polite"></p>
+
+        <button style="margin-top:15px;"
+                onclick="location.reload()">
             Povratak na početnu
         </button>
 
@@ -449,35 +507,118 @@ footer {
 
 <footer>
     Cybersecurity Project © 2026
-    · Neovisna edukativna demonstracija
+    · Edukativna demonstracija
 </footer>
 
 <script>
+
+const profiles = Object.freeze({
+    demo_user01: "DemoPassword01",
+    demo_user02: "DemoPassword02",
+    demo_user03: "DemoPassword03"
+});
+
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+
+username.addEventListener("change", function() {
+    password.value = profiles[username.value];
+});
 
 document.getElementById("demoForm")
 .addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const reference = "DEMO-" +
-        Math.floor(100000 + Math.random() * 900000);
+    const selectedUser = username.value;
 
-    document.getElementById("reference").textContent =
-        reference;
+    if (!Object.hasOwn(profiles, selectedUser)) {
+        return;
+    }
 
-    document.getElementById("date").textContent =
-        new Date().toLocaleDateString("hr-HR");
+    const today = new Date();
+    const tomorrow = new Date(today);
 
-    document.getElementById("game").style.display =
-        "none";
+    tomorrow.setDate(tomorrow.getDate() + 1);
 
-    document.getElementById("result").style.display =
-        "block";
+    document.getElementById("game").style.display = "none";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    document.getElementById("loading").style.display = "flex";
+
+    document.getElementById("progressBar")
+        .classList.add("active");
+
+    const loadingText =
+        document.getElementById("loadingText");
+
+    window.scrollTo(0, 0);
+
+    setTimeout(() => {
+        loadingText.textContent = "Obrada testnog profila...";
+    }, 1000);
+
+    setTimeout(() => {
+        loadingText.textContent = "Izračun datuma...";
+    }, 2000);
+
+    setTimeout(() => {
+        loadingText.textContent = "Priprema rezultata...";
+    }, 3000);
+
+    setTimeout(() => {
+
+        document.getElementById("displayName")
+            .textContent = selectedUser;
+
+        document.getElementById("profile")
+            .textContent = selectedUser;
+
+        document.getElementById("reference")
+            .textContent = "DEMO-" +
+            Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById("date")
+            .textContent = today.toLocaleDateString("hr-HR");
+
+        document.getElementById("activationDate")
+            .textContent = tomorrow.toLocaleDateString(
+                "hr-HR", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+        document.getElementById("loading")
+            .style.display = "none";
+
+        document.getElementById("result")
+            .style.display = "block";
+
+        window.scrollTo(0, 0);
+
+    }, 4000);
+
+});
+
+const EDUCATION_FORM_URL = "";
+
+document.getElementById("recordButton")
+.addEventListener("click", function() {
+
+    if (!EDUCATION_FORM_URL) {
+        document.getElementById("recordStatus")
+            .textContent =
+                "Google Forms još nije povezan.";
+        return;
+    }
+
+    window.open(
+        EDUCATION_FORM_URL,
+        "_blank",
+        "noopener,noreferrer"
+    );
 
 });
 
