@@ -8,9 +8,9 @@
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
@@ -25,6 +25,7 @@ header {
     align-items: center;
     justify-content: space-between;
     padding: 24px 6%;
+    gap: 15px;
 }
 
 .logo {
@@ -74,7 +75,8 @@ header {
     border-radius: 30px;
     padding: 12px 20px;
     font-weight: bold;
-    margin-top: 30px;
+    font-size: 13px;
+    margin-top: 20px;
 }
 
 .card {
@@ -90,7 +92,7 @@ header {
 }
 
 .card p {
-    color: #777;
+    color: #666;
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 25px;
@@ -140,30 +142,126 @@ button:hover {
 
 #result {
     display: none;
-    max-width: 850px;
-    margin: 60px auto;
-    padding: 30px;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    animation: fadeIn .5s ease;
 }
 
-#result h1 {
-    font-size: 35px;
+.success-card {
+    text-align: center;
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e8f9ee;
+    color: #16a34a;
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    animation: popIn .5s ease;
+}
+
+.success-card h1 {
+    font-size: 38px;
+    margin: 25px 0 15px;
+    letter-spacing: -1px;
+}
+
+.reward {
+    background: #fffc00;
+    border-radius: 18px;
+    padding: 30px 20px;
+    margin: 25px 0;
+}
+
+.reward-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.reward h2 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.reward h3 {
+    font-size: 19px;
+}
+
+.reward p {
+    margin: 12px 0 0;
+    color: #333;
+}
+
+.details {
+    background: #f7f7f7;
+    border: 1px solid #ededed;
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 13px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: #777;
+}
+
+.status {
+    color: #16a34a !important;
+    font-weight: bold;
+}
+
+.education {
+    background: #f5f5f5;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
     margin-bottom: 25px;
-}
-
-#result li {
-    line-height: 1.7;
-    margin: 12px 0;
-}
-
-#result ul {
-    padding-left: 20px;
-    margin-bottom: 30px;
 }
 
 footer {
     text-align: center;
     padding: 25px;
     font-size: 12px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
 }
 
 @media(max-width: 800px) {
@@ -184,6 +282,18 @@ footer {
     .ghost {
         font-size: 70px;
     }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .success-card h1 {
+        font-size: 30px;
+    }
+
+    #result {
+        padding: 15px;
+    }
 }
 </style>
 </head>
@@ -192,7 +302,9 @@ footer {
 
 <header>
     <div class="logo">👻 Snap+ Demo</div>
-    <div class="demo-label">Edukativna simulacija</div>
+    <div class="demo-label">
+        Edukativna simulacija
+    </div>
 </header>
 
 <main class="wrapper" id="game">
@@ -261,33 +373,74 @@ footer {
 
 <section id="result">
 
-    <div class="card">
+    <div class="card success-card">
 
-        <h1>⚠ Phishing simulacija</h1>
+        <div class="success-icon">✓</div>
 
-        <p>
-            Upravo si sudjelovao u demonstraciji
-            phishing napada. Napadači često koriste
-            lažne nagradne igre kako bi pokušali
-            doći do korisničkih računa.
+        <div class="premium">
+            DEMO — SUCCESS
+        </div>
+
+        <h1>Čestitamo! 🎉</h1>
+
+        <p style="font-size:16px;">
+            Tvoja demonstracijska prijava uspješno
+            je evidentirana.
         </p>
 
-        <h2>Kako prepoznati prevaru?</h2>
+        <div class="reward">
 
-        <ul>
-            <li>Sumnjiva adresa web-stranice.</li>
-            <li>Obećavanje besplatne premium pretplate.</li>
-            <li>Zahtjev za lozinkom izvan službene aplikacije.</li>
-            <li>Oponašanje poznatih internetskih platformi.</li>
-        </ul>
+            <div class="reward-icon">👻</div>
 
-        <p>
-            Nijedan stvarni korisnički podatak
-            nije prikupljen niti pohranjen.
-        </p>
+            <h2>Snapchat+</h2>
+            <h3>12 mjeseci Premium</h3>
+
+            <p>Simulirana nagrada</p>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail-row">
+                <span>Status prijave</span>
+                <strong class="status">
+                    ✓ Uspješno
+                </strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Testni profil</span>
+                <strong>cyberlab_demo</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Broj demonstracije</span>
+                <strong id="reference">—</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Datum prijave</span>
+                <strong id="date">—</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Trajanje simulirane nagrade</span>
+                <strong>12 mjeseci</strong>
+            </div>
+
+        </div>
+
+        <div class="education">
+            <strong>Edukativna phishing simulacija</strong>
+            <br><br>
+            Lažne nagradne igre često se koriste
+            za krađu korisničkih računa. U ovoj
+            demonstraciji nisu prikupljeni stvarni
+            podaci i nagrada nije stvarna.
+        </div>
 
         <button onclick="location.reload()">
-            Ponovi simulaciju
+            Povratak na početnu
         </button>
 
     </div>
@@ -300,17 +453,34 @@ footer {
 </footer>
 
 <script>
+
 document.getElementById("demoForm")
 .addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    document.getElementById("game").style.display = "none";
-    document.getElementById("result").style.display = "block";
+    const reference = "DEMO-" +
+        Math.floor(100000 + Math.random() * 900000);
 
-    window.scrollTo(0, 0);
+    document.getElementById("reference").textContent =
+        reference;
+
+    document.getElementById("date").textContent =
+        new Date().toLocaleDateString("hr-HR");
+
+    document.getElementById("game").style.display =
+        "none";
+
+    document.getElementById("result").style.display =
+        "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
 });
+
 </script>
 
 </body>
