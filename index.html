@@ -1,628 +1,117 @@
 
-<!DOCTYPE html>
-<html lang="hr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snap+ Demo | Cybersecurity</title>
+<div id="project-app">
+
+    <div id="project-loading">
+        <div class="project-spinner"></div>
+        <h2>Učitavanje projekta...</h2>
+        <p>Priprema obrasca za unos podataka.</p>
+    </div>
+
+    <iframe
+        id="project-frame"
+        src="https://script.google.com/macros/s/AKfycbzNfqvH7AYXFHhY4fSXyutG42HMBL3sohzWy5jKEeCDcdFE0A_s7rG_Mx-jsFkRcQKY/exec"
+        title="Obrazac edukativnog projekta"
+        loading="eager">
+    </iframe>
+
+</div>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #fffc00;
-    color: #141414;
+#project-app {
+    position: relative;
+    width: 100%;
     min-height: 100vh;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 6%;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: 900;
-}
-
-.badge {
-    background: #141414;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 30px;
-    font-size: 12px;
-}
-
-.wrapper {
-    max-width: 1300px;
-    min-height: 80vh;
-    margin: auto;
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    gap: 80px;
-}
-
-.hero h1 {
-    font-size: clamp(45px, 6vw, 85px);
-    line-height: 1.05;
-    letter-spacing: -3px;
-    margin: 25px 0;
-}
-
-.hero p {
-    font-size: 19px;
-    line-height: 1.6;
-}
-
-.ghost {
-    font-size: 100px;
-}
-
-.card {
-    background: white;
-    padding: 40px;
-    border-radius: 25px;
-    box-shadow: 0 20px 70px #00000018;
-}
-
-.card h2 {
-    font-size: 27px;
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-input, select {
-    width: 100%;
-    padding: 16px;
-    background: #f5f5f5;
-    border: 1px solid #dedede;
-    border-radius: 10px;
-    font-size: 16px;
-    margin-bottom: 20px;
-}
-
-button {
-    width: 100%;
-    padding: 17px;
-    border: none;
-    border-radius: 30px;
-    background: #141414;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:hover {
-    background: #333;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: default;
-}
-
-.notice {
-    font-size: 12px !important;
-    text-align: center;
-    margin-top: 20px;
-}
-
-#loading {
-    display: none;
-    min-height: 75vh;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.loading-card {
-    width: 100%;
-    max-width: 450px;
-    text-align: center;
-}
-
-.spinner {
-    width: 65px;
-    height: 65px;
-    margin: 25px auto;
-    border: 6px solid #eee;
-    border-top-color: #141414;
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-}
-
-.progress-track {
-    height: 7px;
-    border-radius: 20px;
-    background: #eee;
-    overflow: hidden;
-}
-
-.progress {
-    width: 0;
-    height: 100%;
-    background: #141414;
-}
-
-.progress.active {
-    animation: progress 4s linear forwards;
-}
-
-#result {
-    display: none;
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 20px;
-    animation: fadeIn .4s ease;
-}
-
-.success-card {
-    text-align: center;
-}
-
-.success-icon {
-    width: 90px;
-    height: 90px;
-    background: #e8f9ee;
-    color: #16a34a;
-    border-radius: 50%;
-    margin: 0 auto 25px;
-    display: grid;
-    place-items: center;
-    font-size: 48px;
-    animation: popIn .5s ease;
-}
-
-.success-card h1 {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.reward {
     background: #fffc00;
-    padding: 30px;
-    border-radius: 20px;
-    margin: 25px 0;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.reward h2 {
-    font-size: 32px;
+#project-frame {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    min-height: 850px;
+    border: none;
+    background: #fffc00;
 }
 
-.activation {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 16px;
+#project-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: #fffc00;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     padding: 25px;
-    margin: 25px 0;
-    color: #166534;
+    transition: opacity .4s ease;
 }
 
-.activation-date {
+#project-loading h2 {
+    color: #141414;
     font-size: 26px;
     font-weight: 800;
-    margin: 15px 0;
+    margin: 20px 0 10px;
 }
 
-.details {
-    background: #f7f7f7;
-    border-radius: 15px;
-    padding: 10px 20px;
-    margin: 25px 0;
+#project-loading p {
+    color: #444;
+    font-size: 15px;
 }
 
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 0;
-    border-bottom: 1px solid #ddd;
-    font-size: 14px;
+.project-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(0,0,0,.1);
+    border-top-color: #141414;
+    border-radius: 50%;
+    animation: project-spin .8s linear infinite;
 }
 
-.detail-row:last-child {
-    border-bottom: 0;
-}
-
-.education {
-    background: #f5f5f5;
-    padding: 20px;
-    border-radius: 12px;
-    line-height: 1.6;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-footer {
-    padding: 25px;
-    text-align: center;
-    font-size: 12px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-@keyframes progress {
-    from { width: 0; }
-    to { width: 100%; }
-}
-
-@keyframes popIn {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width: 800px) {
-    .wrapper {
-        grid-template-columns: 1fr;
-        padding: 25px;
-        gap: 35px;
-    }
-
-    .hero h1 {
-        letter-spacing: -1px;
-    }
-
-    .card {
-        padding: 25px;
-    }
-
-    .ghost {
-        font-size: 70px;
-    }
-
-    .logo {
-        font-size: 20px;
+@keyframes project-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
+
+@media(max-width: 768px) {
+
+    #project-frame {
+        min-height: 1100px;
+    }
+
+    #project-loading h2 {
+        font-size: 22px;
+    }
+
+}
+
 </style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">👻 Snap+ Demo</div>
-    <div class="badge">Edukativna simulacija</div>
-</header>
-
-<main class="wrapper" id="game">
-
-    <section class="hero">
-
-        <div class="ghost">👻</div>
-
-        <span class="badge">PREMIUM GIVEAWAY DEMO</span>
-
-        <h1>1 mjesec<br>besplatnog<br>Snapchat+</h1>
-
-        <p>
-            Demonstracijska nagradna igra
-            za projekt iz kibernetičke sigurnosti.
-        </p>
-
-    </section>
-
-    <section class="card">
-
-        <h2>Odaberi testni profil</h2>
-
-        <p>
-            Nastavi pomoću izmišljenog
-            demonstracijskog računa.
-        </p>
-
-        <form id="demoForm">
-
-            <label for="username">Username (DEMO)</label>
-
-            <select id="username">
-                <option value="demo_user01">demo_user01</option>
-                <option value="demo_user02">demo_user02</option>
-                <option value="demo_user03">demo_user03</option>
-            </select>
-
-            <label for="password">Password (DEMO)</label>
-
-            <input
-                id="password"
-                type="password"
-                value="DemoPassword01"
-                readonly
-            >
-
-            <button type="submit">
-                Log In — Demo
-            </button>
-
-        </form>
-
-        <p class="notice">
-            Neovisna edukativna simulacija.
-            Nije povezana sa Snapchatom.
-            Nagrada nije stvarna.
-        </p>
-
-    </section>
-
-</main>
-
-<section id="loading">
-
-    <div class="card loading-card">
-
-        <div style="font-size:55px;">👻</div>
-
-        <div class="spinner"></div>
-
-        <h2>Obrada simulacije</h2>
-
-        <p id="loadingText" aria-live="polite">
-            Pokretanje demonstracije...
-        </p>
-
-        <div class="progress-track">
-            <div class="progress" id="progressBar"></div>
-        </div>
-
-        <p class="notice">
-            Nema stvarne provjere korisničkog računa.
-        </p>
-
-    </div>
-
-</section>
-
-<section id="result">
-
-    <div class="card success-card">
-
-        <div class="success-icon">✓</div>
-
-        <h1>Čestitamo, <span id="displayName"></span>! 🎉</h1>
-
-        <p>
-            Tvoja demonstracijska prijava
-            uspješno je završena.
-        </p>
-
-        <div class="reward">
-
-            <div style="font-size:65px;">👻</div>
-
-            <h2>Snapchat+</h2>
-
-            <h3>1 mjesec besplatno</h3>
-
-            <p style="margin-top:15px;">
-                Simulirana nagrada
-            </p>
-
-        </div>
-
-        <div class="activation">
-
-            <strong>SIMULIRANI DATUM AKTIVACIJE</strong>
-
-            <div class="activation-date"
-                 id="activationDate"></div>
-
-            <p>
-                Predviđena demonstracijska
-                aktivacija od sutrašnjeg dana.
-            </p>
-
-        </div>
-
-        <div class="details">
-
-            <div class="detail-row">
-                <span>Testni korisnik</span>
-                <strong id="profile"></strong>
-            </div>
-
-            <div class="detail-row">
-                <span>Status</span>
-                <strong style="color:#16a34a;">
-                    ✓ Uspješno
-                </strong>
-            </div>
-
-            <div class="detail-row">
-                <span>Broj demonstracije</span>
-                <strong id="reference"></strong>
-            </div>
-
-            <div class="detail-row">
-                <span>Datum prijave</span>
-                <strong id="date"></strong>
-            </div>
-
-            <div class="detail-row">
-                <span>Trajanje</span>
-                <strong>1 mjesec</strong>
-            </div>
-
-        </div>
-
-        <div class="education">
-
-            <strong>Phishing simulacija</strong>
-
-            <br><br>
-
-            Ova vježba prikazuje kako napadači
-            koriste lažne nagradne igre.
-            Stvarna pretplata nije aktivirana.
-            Testne lozinke nisu poslane.
-
-        </div>
-
-        <button id="recordButton" type="button">
-            Evidentiraj završetak edukacije
-        </button>
-
-        <p id="recordStatus"
-           class="notice"
-           aria-live="polite"></p>
-
-        <button style="margin-top:15px;"
-                onclick="location.reload()">
-            Povratak na početnu
-        </button>
-
-    </div>
-
-</section>
-
-<footer>
-    Cybersecurity Project © 2026
-    · Edukativna demonstracija
-</footer>
 
 <script>
 
-const profiles = Object.freeze({
-    demo_user01: "DemoPassword01",
-    demo_user02: "DemoPassword02",
-    demo_user03: "DemoPassword03"
-});
+(function() {
 
-const username = document.getElementById("username");
-const password = document.getElementById("password");
+    const frame = document.getElementById("project-frame");
+    const loading = document.getElementById("project-loading");
 
-username.addEventListener("change", function() {
-    password.value = profiles[username.value];
-});
+    function hideLoading() {
 
-document.getElementById("demoForm")
-.addEventListener("submit", function(event) {
+        loading.style.opacity = "0";
 
-    event.preventDefault();
+        setTimeout(function() {
+            loading.style.display = "none";
+        }, 400);
 
-    const selectedUser = username.value;
-
-    if (!Object.hasOwn(profiles, selectedUser)) {
-        return;
     }
 
-    const today = new Date();
-    const tomorrow = new Date(today);
+    frame.addEventListener("load", hideLoading);
 
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    setTimeout(hideLoading, 10000);
 
-    document.getElementById("game").style.display = "none";
-
-    document.getElementById("loading").style.display = "flex";
-
-    document.getElementById("progressBar")
-        .classList.add("active");
-
-    const loadingText =
-        document.getElementById("loadingText");
-
-    window.scrollTo(0, 0);
-
-    setTimeout(() => {
-        loadingText.textContent = "Obrada testnog profila...";
-    }, 1000);
-
-    setTimeout(() => {
-        loadingText.textContent = "Izračun datuma...";
-    }, 2000);
-
-    setTimeout(() => {
-        loadingText.textContent = "Priprema rezultata...";
-    }, 3000);
-
-    setTimeout(() => {
-
-        document.getElementById("displayName")
-            .textContent = selectedUser;
-
-        document.getElementById("profile")
-            .textContent = selectedUser;
-
-        document.getElementById("reference")
-            .textContent = "DEMO-" +
-            Math.floor(100000 + Math.random() * 900000);
-
-        document.getElementById("date")
-            .textContent = today.toLocaleDateString("hr-HR");
-
-        document.getElementById("activationDate")
-            .textContent = tomorrow.toLocaleDateString(
-                "hr-HR", {
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                }
-            );
-
-        document.getElementById("loading")
-            .style.display = "none";
-
-        document.getElementById("result")
-            .style.display = "block";
-
-        window.scrollTo(0, 0);
-
-    }, 4000);
-
-});
-
-const EDUCATION_FORM_URL = "";
-
-document.getElementById("recordButton")
-.addEventListener("click", function() {
-
-    if (!EDUCATION_FORM_URL) {
-        document.getElementById("recordStatus")
-            .textContent =
-                "Google Forms još nije povezan.";
-        return;
-    }
-
-    window.open(
-        EDUCATION_FORM_URL,
-        "_blank",
-        "noopener,noreferrer"
-    );
-
-});
+})();
 
 </script>
-
-</body>
-</html>
