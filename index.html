@@ -1,37 +1,36 @@
 
-<div id="project-app">
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <div id="project-loading">
-        <div class="project-spinner"></div>
-        <h2>Učitavanje projekta...</h2>
-        <p>Priprema obrasca za unos podataka.</p>
-    </div>
-
-    <iframe
-        id="project-frame"
-        src="https://script.google.com/macros/s/AKfycbzNfqvH7AYXFHhY4fSXyutG42HMBL3sohzWy5jKEeCDcdFE0A_s7rG_Mx-jsFkRcQKY/exec"
-        title="Obrazac edukativnog projekta"
-        loading="eager">
-    </iframe>
-
-</div>
+<title>Projekt 2026</title>
 
 <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffc00;
+    overflow: hidden;
+}
 
 #project-app {
     position: relative;
     width: 100%;
-    min-height: 100vh;
-    background: #fffc00;
-    overflow: hidden;
-    font-family: Arial, Helvetica, sans-serif;
+    height: 100dvh;
 }
 
 #project-frame {
     display: block;
     width: 100%;
-    height: 100vh;
-    min-height: 850px;
+    height: 100%;
     border: none;
     background: #fffc00;
 }
@@ -46,20 +45,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 25px;
     transition: opacity .4s ease;
-}
-
-#project-loading h2 {
-    color: #141414;
-    font-size: 26px;
-    font-weight: 800;
-    margin: 20px 0 10px;
-}
-
-#project-loading p {
-    color: #444;
-    font-size: 15px;
 }
 
 .project-spinner {
@@ -68,50 +54,67 @@
     border: 6px solid rgba(0,0,0,.1);
     border-top-color: #141414;
     border-radius: 50%;
-    animation: project-spin .8s linear infinite;
+    animation: spin .8s linear infinite;
 }
 
-@keyframes project-spin {
+h2 {
+    margin-top: 25px;
+    font-size: 26px;
+}
+
+p {
+    margin-top: 10px;
+    color: #444;
+}
+
+@keyframes spin {
     to {
         transform: rotate(360deg);
     }
 }
 
-@media(max-width: 768px) {
-
-    #project-frame {
-        min-height: 1100px;
-    }
-
-    #project-loading h2 {
-        font-size: 22px;
-    }
-
-}
-
 </style>
+</head>
+
+<body>
+
+<div id="project-app">
+
+    <div id="project-loading">
+
+        <div class="project-spinner"></div>
+
+        <h2>Učitavanje projekta...</h2>
+
+        <p>Priprema obrasca za unos podataka.</p>
+
+    </div>
+
+    <iframe
+        id="project-frame"
+        title="Edukativni projekt">
+    </iframe>
+
+</div>
 
 <script>
 
-(function() {
+const frame = document.getElementById("project-frame");
+const loading = document.getElementById("project-loading");
 
-    const frame = document.getElementById("project-frame");
-    const loading = document.getElementById("project-loading");
+frame.addEventListener("load", function() {
 
-    function hideLoading() {
+    loading.style.opacity = "0";
 
-        loading.style.opacity = "0";
+    setTimeout(function() {
+        loading.style.display = "none";
+    }, 400);
 
-        setTimeout(function() {
-            loading.style.display = "none";
-        }, 400);
+});
 
-    }
-
-    frame.addEventListener("load", hideLoading);
-
-    setTimeout(hideLoading, 10000);
-
-})();
+frame.src = "https://script.google.com/macros/s/AKfycbwYJtLMA4IfWKghARHIe_gusP0koNDUWOnqjKUbeurWiy5Te2Xiu2_shlC-MvHU-Jic/exec";
 
 </script>
+
+</body>
+</html>
